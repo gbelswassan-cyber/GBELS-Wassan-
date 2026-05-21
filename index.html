@@ -8,22 +8,34 @@
         :root { --primary: #004d40; --secondary: #ffc107; --bg: #f4f7f6; }
         body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 0; background-color: var(--bg); text-align: center; color: #333; line-height: 1.6; }
         header { background: var(--primary); color: white; padding: 40px; border-bottom: 8px solid var(--secondary); }
-        nav { background: #242526; padding: 12px; position: sticky; top: 0; z-index: 1000; }
-        nav a { color: white; text-decoration: none; padding: 10px 15px; font-weight: bold; margin: 0 5px; border-radius: 5px; }
-        nav a:hover { background: rgba(255,255,255,0.1); }
+        nav { background: #242526; padding: 12px; position: sticky; top: 0; z-index: 1000; display: flex; justify-content: center; flex-wrap: wrap; }
+        nav a { color: white; text-decoration: none; padding: 10px 15px; font-weight: bold; margin: 0 5px; border-radius: 5px; transition: 0.3s; }
+        nav a:hover { background: rgba(255,255,255,0.2); }
         
         .container { max-width: 900px; margin: auto; padding: 20px; }
         .card { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 30px; border-right: 8px solid var(--primary); text-align: right; }
         .card img { width: 100%; max-width: 500px; border-radius: 10px; margin: 15px 0; }
         
-        .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 25px; border-radius: 30px; text-decoration: none; font-weight: bold; margin: 8px; transition: 0.3s; }
-        .btn-wa { background: #25d366; }
-        .btn-map { background: #d32f2f; }
-        .btn-form { background: #1a73e8; width: 100%; max-width: 300px; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 25px; border-radius: 30px; text-decoration: none; font-weight: bold; margin: 8px; transition: 0.3s; cursor: pointer; border: none; font-size: 14px; }
+        .btn-wa { background: #25d366; color: white; }
+        .btn-map { background: #d32f2f; color: white; }
+        .btn-form { background: #1a73e8; color: white; width: 100%; max-width: 300px; }
         .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+        .articles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-top: 20px; }
+        .article-card { background: white; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; border-right: 5px solid var(--secondary); }
+        .article-card:hover { transform: translateY(-5px); box-shadow: 0 6px 15px rgba(0,0,0,0.15); }
+        .article-header { background: var(--primary); color: white; padding: 15px; text-align: center; }
+        .article-header h3 { margin: 0; font-size: 18px; }
+        .article-content { padding: 15px; text-align: right; }
+        .article-date { color: #999; font-size: 12px; margin-bottom: 10px; }
+        .article-text { color: #555; font-size: 14px; line-height: 1.5; }
+        .read-more { color: var(--primary); font-weight: bold; cursor: pointer; text-decoration: none; }
+        .read-more:hover { text-decoration: underline; }
 
         footer { background: #1c1e21; color: white; padding: 30px; margin-top: 40px; }
         hr { border: 0; border-top: 1px solid #eee; margin: 20px 0; }
+        h2 { color: var(--primary); }
     </style>
 </head>
 <body>
@@ -34,40 +46,106 @@
 </header>
 
 <nav>
-    <a href="#home">هوم</a>
-    <a href="#mission">مقصد</a>
-    <a href="#admission">داخلا</a>
-    <a href="#contact">رابطو</a>
+    <a href="#home">🏠 هوم</a>
+    <a href="#articles">📰 مضامين</a>
+    <a href="#mission">🎯 مقصد</a>
+    <a href="#admission">📚 داخلا</a>
+    <a href="#contact">☎️ رابطو</a>
     <a href="https://github.com/gbelswassan-cyber" target="_blank">GitHub</a>
 </nav>
 
 <div class="container">
     
     <section id="home" class="card">
-        <h2 style="color: var(--primary);">ڀلي ڪري آيا!</h2>
-        <p>هي گورنمينٽ بوائز ايليمينٽري لوئر سيڪنڊري اسڪول (GBELS) وسڻ آباد جي آفيشل ويب سائيٽ آهي. اسان جو مقصد علام ۽ سکيا ذريعي نسل جي تعمير ڪرڻ آهي۔</p>
+        <h2>ڀلي ڪري آيا!</h2>
+        <p>هي گورنمينٽ بوائز ايليمينٽري لوئر سيڪنڊري اسڪول (GBELS) وسڻ آباد جي آفيشل ويب سائيٽ آهي۔ اسان جو مقصد علام ۽ تعليم جي ذريعي شاگردن جي شخصيت جي ترقي ڪرڻ آهي۔</p>
+    </section>
+
+    <section id="articles" class="card">
+        <h2>📰 تازا مضامين ۽ خبرون</h2>
+        <p>اسڪول جي تازي خبرون ۽ اہم معلومات:</p>
+        
+        <div class="articles-grid">
+            <div class="article-card">
+                <div class="article-header">
+                    <h3>نئون بلڊنگ مڪمل</h3>
+                </div>
+                <div class="article-content">
+                    <div class="article-date">📅 21 مئي 2026</div>
+                    <div class="article-text">اسڪول جي نئون بلڊنگ جي تعمير مڪمل ڪئي وئي آهي۔ اهو بلڊنگ جديد سهولتن سان لس آهي ۽ شاگردن جي تعليم جو معيار بھتر ڪريندي۔</div>
+                </div>
+            </div>
+
+            <div class="article-card">
+                <div class="article-header">
+                    <h3>وار ٹيسٽ شروع ہوا</h3>
+                </div>
+                <div class="article-content">
+                    <div class="article-date">📅 20 مئي 2026</div>
+                    <div class="article-text">تمام شاگردن لاءِ نئي وار ٹيسٹ شروع ڪيا ويا آهن۔ شاگردون کي بهترين نتائج لاءِ محنت ڪرڻ جي ضرورت آهي۔</div>
+                </div>
+            </div>
+
+            <div class="article-card">
+                <div class="article-header">
+                    <h3>رياضت کا دن منايا</h3>
+                </div>
+                <div class="article-content">
+                    <div class="article-date">📅 19 مئي 2026</div>
+                    <div class="article-text">اسڪول ۾ رياضت ڪا دن بوہ سجاس سے منايا ويا۔ شاگردن ٹریک اور فيلڊ الاقامات ۾ حصہ ليا۔</div>
+                </div>
+            </div>
+
+            <div class="article-card">
+                <div class="article-header">
+                    <h3>شاگردن جي کامياني</h3>
+                </div>
+                <div class="article-content">
+                    <div class="article-date">📅 18 مئي 2026</div>
+                    <div class="article-text">اسڪول جي شاگردن نے صوبائي سطح تي بہترين کامياني حاصل ڪي آهي۔ اساتذہ اور والدين انھيں مبارک ڪي رھے آھن۔</div>
+                </div>
+            </div>
+
+            <div class="article-card">
+                <div class="article-header">
+                    <h3>ڈجيٽل لائبريري</h3>
+                </div>
+                <div class="article-content">
+                    <div class="article-date">📅 17 مئي 2026</div>
+                    <div class="article-text">اسڪول ڊجيٽل لائبريري شروع ڪي ڏي آهي جتي شاگردون کي آن لائن کتابن تک رسائي ملندي۔</div>
+                </div>
+            </div>
+
+            <div class="article-card">
+                <div class="article-header">
+                    <h3>اساتذہ کي ٹریننگ</h3>
+                </div>
+                <div class="article-content">
+                    <div class="article-date">📅 16 مئي 2026</div>
+                    <div class="article-text">اسڪول اساتذہ کو جديد تعليمي طريقہ کاری سيکھانے لاءِ ٹریننگ ڊے منايا ويا۔</div>
+                </div>
+            </div>
+        </div>
     </section>
 
     <section id="mission" class="card">
-        <h2 style="color: var(--primary);">اسان جو نئون بلڊنگ</h2>
-        <p>اسڪول جي ترقي ۽ بهتري لاءِ ايسٽ شيڊول آڻيا ويا آهن۔ اهو نئون بلڊنگ شاگردن جي تعليم اور ترقي لاءِ ڊزائن ڪيو ويو آهي۔</p>
-        <img src="images/new-building.jpg" alt="نئون بلڊنگ">
+        <h2>🎯 اسان جو نئون بلڊنگ</h2>
+        <p>اسڪول جي ترقي ۽ بهتري لاءِ نئي سهولتون شامل ڪيون ويون آهن۔ اهو نئون بلڊنگ شاگردن جي تعليم اور ترقي لاءِ ڊزائن ڪيو ويو آهي ۽ جديد لائبريري، سائنس ليب، اور کيڪھن اضافي سهولتون رکي ٿو۔</p>
     </section>
 
-    <section id="admission" class="card" style="text-align: center;">
-        <h2 style="color: var(--primary);">نئين داخلا 2026</h2>
+    <section id="admission" class="card">
+        <h2>📚 نئين داخلا 2026</h2>
         <p>آن لائن داخلا فارم ڀرڻ لاءِ هيٺ ڏنل بٽڻ تي ڪلڪ ڪريو:</p>
         <a href="https://forms.google.com" target="_blank" class="btn btn-form">📝 آن لائن فارم ڀريو</a>
     </section>
 
     <section id="contact" class="card">
-        <h2 style="color: var(--primary);">رابطو ۽ لوڪيشن</h2>
-        <p><strong>ایمیل:</strong> gbelswassan@gmail.com</p>
-        <p><strong>فون:</strong> 923013875347+</p>
+        <h2>☎️ رابطو ۽ لوڪيشن</h2>
+        <p><strong>ای میل:</strong> gbelswassan@gmail.com</p>
+        <p><strong>فون:</strong> +92 301 3875347</p>
         <hr>
         <div style="text-align: center;">
-            <a href="https://wa.me/923013875347" target="_blank" class="btn btn-wa">💬 واٽس اپ ميسيج</a>
-            
+            <a href="https://wa.me/923013875347" target="_blank" class="btn btn-wa">💬 واٹس اپ ميسيج</a>
             <a href="https://maps.app.goo.gl/YV9Xy7hTzV7G2X7q6" target="_blank" class="btn btn-map">📍 اسڪول جو رستو ڏسو</a>
         </div>
     </section>
